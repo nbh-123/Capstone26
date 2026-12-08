@@ -2,7 +2,8 @@ README:
 
 This system takes a fieldwork file, fits the corner points to an online database polygon and computes search points.
 Python Version 3.7.0
-pip install pandas numpy matplotlib
+
+Dependencies: pip install pandas numpy matplotlib shapely requests pillow
 To run: python Main.py
 
 List of files:
