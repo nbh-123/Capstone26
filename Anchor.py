@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import math
 from AssignPoints import assign_points
+from PlotResults import plot_result
 
 # anchor.py takes boundary and points as input. They are two tables holding points:
 #boundary: point, northing, easting
@@ -90,7 +91,7 @@ def find_centroid(entries):
 # with a translation and rotation. finally it moves each corner to match the matrix, calculates the error and 
 # gives a list of search points. 
      
-def anchor_points(boundary, points):
+def anchor_points(boundary, points, save_path):
     fieldList, boundaryList = assign_points(boundary, points) #assings points so the fieldList matches to the boundaryList
 
     #calculates centroids / center points
@@ -106,7 +107,7 @@ def anchor_points(boundary, points):
               @ translate(-boundary_centroid[1], -boundary_centroid[0]))
 
     # checks that each matched corner lands on its monument and prints distance error 
-    print(f"/n/n/n")
+    print(f"\n\n\n")
     for i in range(len(fieldList)):
         north, east = move_point(matrix, boundaryList[i][1], boundaryList[i][2])
         miss = math.hypot(north - fieldList[i][1], east - fieldList[i][2])
@@ -117,5 +118,14 @@ def anchor_points(boundary, points):
     for number, north, east in searchList:
         print(f"  corner {number}: northing {north:.3f}, easting {east:.3f}")
 
-    return searchList
+    deed = boundary[:-1]
+    moved_corners = []
+    for i in range(len(deed)):
+        north, east = move_point(matrix, deed["northing"][i], deed["easting"][i])
+        moved_corners.append((i, north, east))
+    
+    print("Boundary matching complete. ")
+    input("Press any key to continue to search point: ")
 
+    plot_result(moved_corners, fieldList, searchList, save_path)
+    return searchList
